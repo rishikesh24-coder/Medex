@@ -1,0 +1,489 @@
+
+/* =========================================================
+   MEDISTOCK - HOSPITAL AUTHENTICATION
+   Login + Registration
+========================================================= */
+
+.hospital-auth-page,
+.hospital-register-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #172b4d;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(37,99,235,.10), transparent 32%),
+    radial-gradient(circle at 85% 90%, rgba(14,165,233,.07), transparent 34%),
+    #f5f7fb;
+}
+
+.hospital-auth-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 38px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(23,43,77,.09);
+}
+
+.hospital-auth-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  font-size: 31px;
+  box-shadow: 0 10px 24px rgba(37,99,235,.20);
+}
+
+.hospital-auth-card h1 {
+  margin: 0;
+  text-align: center;
+  color: #102a43;
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.hospital-auth-subtitle {
+  max-width: 390px;
+  margin: 9px auto 28px;
+  color: #71819b;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.hospital-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.hospital-auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hospital-auth-form input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid #d7e0eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #172b4d;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.hospital-auth-form input::placeholder { color: #a0acbb; }
+
+.hospital-auth-form input:hover { border-color: #b9c7d8; }
+
+.hospital-auth-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.10);
+}
+
+.hospital-login-btn,
+.hospital-register-btn {
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.hospital-login-btn {
+  margin-top: 4px;
+  border: 0;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(37,99,235,.20);
+}
+
+.hospital-login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 24px rgba(37,99,235,.27);
+}
+
+.hospital-login-btn:active { transform: translateY(0); }
+
+.hospital-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 23px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+.hospital-auth-divider::before,
+.hospital-auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e6ebf2;
+}
+
+.hospital-register-btn {
+  border: 1px solid #2563eb;
+  background: #fff;
+  color: #2563eb;
+}
+
+.hospital-register-btn:hover {
+  transform: translateY(-1px);
+  background: #eff6ff;
+}
+
+.hospital-back-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px;
+  border: 0;
+  background: transparent;
+  color: #718096;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hospital-back-btn:hover { color: #2563eb; }
+
+.hospital-security-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  color: #8492a6;
+  font-size: 11px;
+  text-align: center;
+}
+
+.hospital-auth-error {
+  margin-bottom: 17px;
+  padding: 11px 13px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   REGISTRATION
+========================================================= */
+
+.hospital-register-page {
+  align-items: flex-start;
+  padding: 38px 20px 70px;
+}
+
+.hospital-register-card {
+  width: 100%;
+  max-width: 900px;
+  padding: 38px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(23,43,77,.08);
+}
+
+.hospital-register-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.hospital-register-header .hospital-auth-logo {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.hospital-register-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hospital-register-header h1 {
+  margin: 0;
+  color: #102a43;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.hospital-register-header p {
+  margin: 7px 0 0;
+  color: #71819b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hospital-verification-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding: 15px 17px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.verification-icon { font-size: 22px; }
+
+.hospital-verification-banner strong {
+  display: block;
+  color: #1e40af;
+  font-size: 13px;
+}
+
+.hospital-verification-banner p {
+  margin: 4px 0 0;
+  color: #52657d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.register-section {
+  padding: 27px 0;
+  border-top: 1px solid #e7edf4;
+}
+
+.register-section:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.register-section-title {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.section-number {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.register-section-title h2 {
+  margin: 0;
+  color: #102a43;
+  font-size: 19px;
+}
+
+.register-section-title p {
+  margin: 4px 0 0;
+  color: #71819b;
+  font-size: 12px;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.register-field.full-width { grid-column: 1 / -1; }
+
+.register-field > span {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.register-field > span b { color: #ef4444; }
+
+.register-field input,
+.register-field textarea {
+  width: 100%;
+  border: 1px solid #d7e0eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #172b4d;
+  font-size: 14px;
+  outline: none;
+}
+
+.register-field input {
+  height: 47px;
+  padding: 0 13px;
+}
+
+.register-field textarea {
+  min-height: 90px;
+  padding: 11px 13px;
+  resize: vertical;
+}
+
+.register-field input:focus,
+.register-field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.09);
+}
+
+.document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.document-upload-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fafcff;
+}
+
+.document-upload-card:hover { border-color: #bfd0e5; background: #f7faff; }
+
+.document-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf2ff;
+  font-size: 19px;
+}
+
+.document-information { min-width: 0; flex: 1; }
+.document-information strong,
+.document-information span,
+.document-information small { display: block; }
+.document-information strong { color: #27334a; font-size: 12px; }
+.document-information strong b { color: #ef4444; }
+.document-information span { margin-top: 4px; color: #8190a5; font-size: 11px; }
+.document-information small { margin-top: 5px; overflow: hidden; color: #16834b; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+.document-upload-btn {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid #cbd9e8;
+  border-radius: 8px;
+  background: #fff;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.document-upload-btn:hover { border-color: #2563eb; background: #eff6ff; }
+.document-upload-btn input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+
+.document-note {
+  margin-top: 13px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #718096;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.register-submit-area {
+  padding-top: 25px;
+  border-top: 1px solid #e7edf4;
+  text-align: center;
+}
+
+.hospital-submit-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 750;
+  box-shadow: 0 8px 18px rgba(37,99,235,.2);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.hospital-submit-btn:hover { transform: translateY(-1px); box-shadow: 0 11px 24px rgba(37,99,235,.27); }
+.hospital-submit-btn:active { transform: translateY(0); }
+.register-submit-area p { margin: 11px 0 0; color: #8a99b1; font-size: 11px; line-height: 1.5; }
+
+.hospital-register-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e7edf4;
+  color: #8a99b1;
+  font-size: 12px;
+}
+
+.hospital-register-footer button {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.hospital-register-footer button:hover { color: #1d4ed8; text-decoration: underline; }
+
+@media (max-width: 650px) {
+  .hospital-auth-page { padding: 22px 14px; }
+  .hospital-auth-card,
+  .hospital-register-card { padding: 25px 20px; }
+  .hospital-register-header { align-items: flex-start; }
+  .hospital-register-header h1 { font-size: 25px; }
+  .register-grid { grid-template-columns: 1fr; }
+  .register-field.full-width { grid-column: auto; }
+  .document-upload-card { align-items: flex-start; flex-wrap: wrap; }
+  .document-upload-btn { margin-left: 53px; }
+  .hospital-register-footer { flex-wrap: wrap; }
+}

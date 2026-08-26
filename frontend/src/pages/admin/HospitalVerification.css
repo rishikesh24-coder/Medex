@@ -1,0 +1,502 @@
+/* HospitalVerification.css */
+
+.hospital-verification-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.hospital-verification-page *,
+.hospital-verification-page *::before,
+.hospital-verification-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.hv-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.hv-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  color: #172033;
+}
+
+.hv-header p {
+  margin: 8px 0 0;
+  color: #718096;
+  font-size: 15px;
+}
+
+.hv-badge {
+  padding: 10px 15px;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  background: #fff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Statistics */
+.hv-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.hv-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e3e8f0;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(20, 35, 60, 0.05);
+}
+
+.hv-stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #eef2ff;
+  font-size: 21px;
+}
+
+.hv-stat-icon.green {
+  background: #eaf8f0;
+}
+
+.hv-stat-icon.yellow {
+  background: #fff6df;
+}
+
+.hv-stat-icon.red {
+  background: #fdecec;
+}
+
+.hv-stat-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #718096;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hv-stat-number {
+  display: block;
+  color: #172033;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.hv-stat-description {
+  display: block;
+  margin-top: 3px;
+  color: #9aa3b2;
+  font-size: 11px;
+}
+
+/* Verification container */
+.hv-container {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e3e8f0;
+  border-radius: 18px;
+  box-shadow: 0 7px 24px rgba(20, 35, 60, 0.06);
+}
+
+.hv-container-header {
+  padding: 25px 26px 20px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.hv-container-header h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.hv-container-header p {
+  margin: 7px 0 0;
+  color: #778399;
+  font-size: 14px;
+}
+
+/* Search/filter */
+.hv-filters {
+  display: flex;
+  gap: 12px;
+  padding: 20px 26px;
+  background: #fff;
+}
+
+.hv-search {
+  position: relative;
+  flex: 1;
+  max-width: 520px;
+}
+
+.hv-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hv-search input,
+.hv-filter-select {
+  height: 44px;
+  border: 1px solid #d8deea;
+  border-radius: 10px;
+  background: #fff;
+  color: #263249;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.hv-search input {
+  width: 100%;
+  padding: 0 14px 0 42px;
+}
+
+.hv-filter-select {
+  width: 170px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.hv-search input:focus,
+.hv-filter-select:focus {
+  border-color: #6575e8;
+  box-shadow: 0 0 0 3px rgba(101, 117, 232, 0.12);
+}
+
+/* Verification cards */
+.hv-list {
+  display: grid;
+  gap: 14px;
+  padding: 0 26px 26px;
+}
+
+.hv-card {
+  display: grid;
+  grid-template-columns: 55px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid #e4e9f1;
+  border-radius: 14px;
+  background: #fff;
+  transition: 0.2s ease;
+}
+
+.hv-card:hover {
+  border-color: #cfd7e5;
+  box-shadow: 0 5px 16px rgba(20, 35, 60, 0.06);
+  transform: translateY(-1px);
+}
+
+.hv-avatar {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #eef2ff;
+  color: #5264dc;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.hv-hospital-name {
+  margin: 0;
+  color: #1b2538;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.hv-registration {
+  display: inline-block;
+  margin-top: 5px;
+  color: #7c8799;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.hv-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 10px;
+  color: #667085;
+  font-size: 12px;
+}
+
+.hv-info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Status */
+.hv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.hv-status.pending {
+  background: #fff5dc;
+  color: #a36a00;
+}
+
+.hv-status.verified {
+  background: #eaf8f0;
+  color: #16834b;
+}
+
+.hv-status.rejected {
+  background: #fdecec;
+  color: #c43c3c;
+}
+
+/* Action buttons */
+.hv-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hv-button {
+  min-height: 38px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.hv-view {
+  border: 1px solid #d6deeb;
+  background: #fff;
+  color: #34425a;
+}
+
+.hv-view:hover {
+  border-color: #6575e8;
+  background: #f5f6ff;
+  color: #5264dc;
+}
+
+.hv-approve {
+  border: 1px solid #16834b;
+  background: #16834b;
+  color: #fff;
+}
+
+.hv-approve:hover {
+  background: #116c3d;
+}
+
+.hv-reject {
+  border: 1px solid #d64b4b;
+  background: #fff;
+  color: #c43c3c;
+}
+
+.hv-reject:hover {
+  background: #fff5f5;
+}
+
+/* Modal */
+.hv-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.hv-modal {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.25);
+}
+
+.hv-modal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 26px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.hv-modal-header h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.hv-modal-header p {
+  margin: 5px 0 0;
+  color: #8993a5;
+  font-size: 12px;
+}
+
+.hv-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: #f2f4f7;
+  color: #59657a;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.hv-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 24px 26px;
+}
+
+.hv-detail {
+  padding: 15px;
+  border: 1px solid #e6eaf1;
+  border-radius: 11px;
+  background: #fafbfc;
+}
+
+.hv-detail label {
+  display: block;
+  margin-bottom: 6px;
+  color: #8993a5;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.hv-detail strong {
+  display: block;
+  color: #27334a;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.hv-modal-actions {
+  display: flex;
+  gap: 10px;
+  padding: 0 26px 26px;
+}
+
+.hv-modal-actions button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+  .hv-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hv-card {
+    grid-template-columns: 50px 1fr;
+  }
+
+  .hv-card > .hv-actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .hospital-verification-page {
+    padding: 18px;
+  }
+
+  .hv-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hv-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hv-filters {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .hv-search {
+    max-width: none;
+  }
+
+  .hv-filter-select {
+    width: 100%;
+  }
+
+  .hv-container-header {
+    padding: 20px 18px;
+  }
+
+  .hv-list {
+    padding: 0 18px 18px;
+  }
+
+  .hv-card {
+    grid-template-columns: 45px 1fr;
+    padding: 16px;
+  }
+
+  .hv-card > .hv-actions {
+    grid-column: 1 / -1;
+  }
+
+  .hv-detail-grid {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .hv-modal-actions {
+    flex-direction: column;
+    padding: 0 18px 18px;
+  }
+}
